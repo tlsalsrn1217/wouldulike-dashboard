@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  @apply bg-grey-50 text-grey-900;
+  font-feature-settings: "tnum";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  letter-spacing: -0.01em; /* Toss-style tight tracking */
+}
+
+/* numbers use tabular figures for clean alignment */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}

@@ -1,0 +1,39 @@
+# Firebase App Hosting 런타임 설정
+# 문서: https://firebase.google.com/docs/app-hosting/configure
+
+runConfig:
+  minInstances: 0
+  maxInstances: 2
+  cpu: 1
+  memoryMiB: 512
+
+env:
+  # 일반 환경변수 (공개되어도 무방)
+  - variable: FIREBASE_PROJECT_ID
+    value: wouldulike-efe19
+    availability:
+      - RUNTIME
+  - variable: GA4_PROPERTY_ID
+    value: "494806625"
+    availability:
+      - RUNTIME
+  - variable: BIGQUERY_DATASET
+    value: analytics_494806625
+    availability:
+      - RUNTIME
+  - variable: BIGQUERY_LOCATION
+    value: asia-northeast3
+    availability:
+      - RUNTIME
+
+  # 비밀 값 (Cloud Secret Manager에 저장 — 아래 명령으로 등록)
+  #   firebase apphosting:secrets:set service-account-json
+  #   firebase apphosting:secrets:set dashboard-password
+  - variable: FIREBASE_SERVICE_ACCOUNT
+    secret: service-account-json
+    availability:
+      - RUNTIME
+  - variable: DASHBOARD_PASSWORD
+    secret: dashboard-password
+    availability:
+      - RUNTIME
